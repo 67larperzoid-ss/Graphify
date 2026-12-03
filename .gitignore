@@ -1,1 +1,3 @@
 output/
+videos/*/renders/
+videos/*/.hyperframes/
