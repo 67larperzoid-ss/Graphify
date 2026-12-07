@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fdf6e3; overflow: hidden; font-family: Nunito, sans-serif; }
+    .pnl { position: absolute; inset: 0; overflow: hidden; }
+    .pnl img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .ov { position: absolute; }
+    .tx { display: inline-block; color: #3b2a1e; font-weight: 900; }
+    .title { font-size: 120px; line-height: 1.05; color: #fffaf0; letter-spacing: 2px; text-shadow: 0 6px 0 #3b2a1e, 0 0 2px #3b2a1e; -webkit-text-stroke: 3px #3b2a1e; }
+    .chapter { background: #2a9d8f; color: #fffaf0; font-size: 56px; padding: 14px 44px; border-radius: 60px; border: 5px solid #3b2a1e; }
+    .tag { background: #fffaf0; font-size: 44px; padding: 8px 28px; border-radius: 40px; border: 4px solid #3b2a1e; }
+    .door { font-size: 110px; color: #fffaf0; -webkit-text-stroke: 3px #3b2a1e; }
+    .chalk { font-family: Inter, sans-serif; font-size: 72px; color: #fffaf0; font-weight: 700; }
+    .eq { font-family: Inter, sans-serif; background: #fffaf0; font-size: 60px; font-weight: 700; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .stamp { font-size: 190px; color: #e63946; -webkit-text-stroke: 4px #3b2a1e; }
+    .warn { font-family: Inter, sans-serif; background: #e63946; color: #fffaf0; font-size: 58px; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .card { font-size: 46px; line-height: 1.35; color: #3b2a1e; font-weight: 700; }
+    .card small { font-size: 30px; font-weight: 400; line-height: 1.5; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+    .capbox { display: inline-block; max-width: 1500px; background: rgba(30,22,16,0.78); color: #fffaf0; font-size: 40px; font-weight: 700; padding: 10px 28px; border-radius: 18px; line-height: 1.3; }
+    .capbox b { font-size: 28px; letter-spacing: 1px; margin-right: 8px; }
+    .wipe { position: absolute; inset: 0; background: #2a9d8f; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-p1" class="clip pnl" data-start="0.00" data-duration="7.00" data-track-index="0"><img id="intro-p1-img" src="assets/panels/P01.png" alt="Panel 1"></div>
+    <div id="intro-c1-0" class="clip cap" data-start="0.50" data-duration="6.10" data-track-index="3"><span id="intro-c1-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> It&#x27;s two in the morning. Lolo Tino can&#x27;t sleep.</span></div>
+    <div id="intro-p2" class="clip pnl" data-start="7.00" data-duration="6.00" data-track-index="0"><img id="intro-p2-img" src="assets/panels/P02.png" alt="Panel 2"></div>
+    <div id="intro-c2-0" class="clip cap" data-start="7.50" data-duration="5.10" data-track-index="3"><span id="intro-c2-0-in" class="capbox"><b style="color:#bfe3ff">LOLO</b> Nurse... my heart won&#x27;t stop racing.</span></div>
+    <div id="intro-p3" class="clip pnl" data-start="13.00" data-duration="7.00" data-track-index="0"><img id="intro-p3-img" src="assets/panels/P03.png" alt="Panel 3"></div>
+    <div id="intro-c3-0" class="clip cap" data-start="13.50" data-duration="6.10" data-track-index="3"><span id="intro-c3-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Tonight, Nurse Kai brings medicine... and math.</span></div>
+    <div id="intro-p4" class="clip pnl" data-start="20.00" data-duration="8.00" data-track-index="0"><img id="intro-p4-img" src="assets/panels/P04.png" alt="Panel 4"></div>
+    <div id="intro-t4-0" class="clip ov" data-start="20.60" data-duration="7.10" data-track-index="2" style="left:0;right:0;top:150px;text-align:center;"><span id="intro-t4-0-in" class="tx title">MATH THAT HEALS<br>YOU UP</span></div>
+    <div id="intro-c4-0" class="clip cap" data-start="20.50" data-duration="7.10" data-track-index="3"><span id="intro-c4-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> This is Math That Heals You Up: three math ideas a nurse uses in one shift.</span></div>
+    <div id="intro-p5" class="clip pnl" data-start="28.00" data-duration="12.00" data-track-index="0"><img id="intro-p5-img" src="assets/panels/P05.png" alt="Panel 5"></div>
+    <div id="intro-t5-0" class="clip ov" data-start="29.00" data-duration="10.90" data-track-index="2" style="left:890px;width:600px;top:194px;text-align:center;"><span id="intro-t5-0-in" class="tx tag">BEAT</span></div>
+    <div id="intro-t5-1" class="clip ov" data-start="34.00" data-duration="5.90" data-track-index="2" style="left:1332px;width:600px;top:194px;text-align:center;"><span id="intro-t5-1-in" class="tx tag">CALC</span></div>
+    <div id="intro-t5-2" class="clip ov" data-start="34.40" data-duration="5.50" data-track-index="2" style="left:7px;width:600px;top:108px;text-align:center;"><span id="intro-t5-2-in" class="tx tag">NURSE KAI</span></div>
+    <div id="intro-t5-3" class="clip ov" data-start="34.80" data-duration="5.10" data-track-index="2" style="left:429px;width:600px;top:108px;text-align:center;"><span id="intro-t5-3-in" class="tx tag">LOLO TINO</span></div>
+    <div id="intro-c5-0" class="clip cap" data-start="28.50" data-duration="4.82" data-track-index="3"><span id="intro-c5-0-in" class="capbox"><b style="color:#ffb3a7">BEAT</b> Hi! I&#x27;m Beat, Lolo&#x27;s heart. I work hard.</span></div>
+    <div id="intro-c5-1" class="clip cap" data-start="33.57" data-duration="6.03" data-track-index="3"><span id="intro-c5-1-in" class="capbox"><b style="color:#ffe08a">CALC</b> And I&#x27;m Calc. I do the numbers so nobody panics.</span></div>
+    <div id="intro-p6" class="clip pnl" data-start="40.00" data-duration="8.00" data-track-index="0"><img id="intro-p6-img" src="assets/panels/P06.png" alt="Panel 6"></div>
+    <div id="intro-c6-0" class="clip cap" data-start="40.50" data-duration="7.10" data-track-index="3"><span id="intro-c6-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Math in our world is about patterns. They show up in flowers, in music, and in your heartbeat.</span></div>
+    <div id="intro-p7" class="clip pnl" data-start="48.00" data-duration="7.00" data-track-index="0"><img id="intro-p7-img" src="assets/panels/P07.png" alt="Panel 7"></div>
+    <div id="intro-t7-0" class="clip ov" data-start="48.50" data-duration="6.40" data-track-index="2" style="left:330px;width:300px;top:90px;text-align:center;"><span id="intro-t7-0-in" class="tx door">1</span></div>
+    <div id="intro-t7-1" class="clip ov" data-start="48.70" data-duration="6.20" data-track-index="2" style="left:810px;width:300px;top:90px;text-align:center;"><span id="intro-t7-1-in" class="tx door">2</span></div>
+    <div id="intro-t7-2" class="clip ov" data-start="48.90" data-duration="6.00" data-track-index="2" style="left:1290px;width:300px;top:90px;text-align:center;"><span id="intro-t7-2-in" class="tx door">3</span></div>
+    <div id="intro-c7-0" class="clip cap" data-start="48.50" data-duration="6.10" data-track-index="3"><span id="intro-c7-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Three patterns tonight. Let&#x27;s start with the first one.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-p1-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},0);
+    tl.fromTo("#intro-c1-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},0.50);
+    tl.fromTo("#intro-p2-img",{scale:1.02},{scale:1.07,duration:6,ease:"sine.inOut"},7);
+    tl.fromTo("#intro-p2-img",{x:0},{x:12,duration:0.07,yoyo:true,repeat:3,ease:"none"},8.0);
+    tl.fromTo("#intro-c2-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},7.50);
+    tl.fromTo("#intro-p3-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},13);
+    tl.fromTo("#intro-c3-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},13.50);
+    tl.fromTo("#intro-p4-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},20);
+    tl.fromTo("#intro-t4-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},20.6);
+    tl.fromTo("#intro-c4-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},20.50);
+    tl.fromTo("#intro-p5-img",{scale:1.08,x:50},{scale:1.08,x:-50,duration:12,ease:"sine.inOut"},28);
+    tl.fromTo("#intro-t5-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},29.0);
+    tl.fromTo("#intro-t5-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},34.0);
+    tl.fromTo("#intro-t5-2-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},34.4);
+    tl.fromTo("#intro-t5-3-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},34.8);
+    tl.fromTo("#intro-c5-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},28.50);
+    tl.fromTo("#intro-c5-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},33.57);
+    tl.fromTo("#intro-p6-img",{scale:1.08,x:50},{scale:1.08,x:-50,duration:8,ease:"sine.inOut"},40);
+    tl.fromTo("#intro-c6-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},40.50);
+    tl.fromTo("#intro-p7-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},48);
+    tl.fromTo("#intro-t7-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},48.5);
+    tl.fromTo("#intro-t7-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},48.7);
+    tl.fromTo("#intro-t7-2-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},48.9);
+    tl.fromTo("#intro-c7-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},48.50);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

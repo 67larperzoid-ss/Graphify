@@ -1,0 +1,113 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fdf6e3; overflow: hidden; font-family: Nunito, sans-serif; }
+    .pnl { position: absolute; inset: 0; overflow: hidden; }
+    .pnl img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .ov { position: absolute; }
+    .tx { display: inline-block; color: #3b2a1e; font-weight: 900; }
+    .title { font-size: 120px; line-height: 1.05; color: #fffaf0; letter-spacing: 2px; text-shadow: 0 6px 0 #3b2a1e, 0 0 2px #3b2a1e; -webkit-text-stroke: 3px #3b2a1e; }
+    .chapter { background: #2a9d8f; color: #fffaf0; font-size: 56px; padding: 14px 44px; border-radius: 60px; border: 5px solid #3b2a1e; }
+    .tag { background: #fffaf0; font-size: 44px; padding: 8px 28px; border-radius: 40px; border: 4px solid #3b2a1e; }
+    .door { font-size: 110px; color: #fffaf0; -webkit-text-stroke: 3px #3b2a1e; }
+    .chalk { font-family: Inter, sans-serif; font-size: 72px; color: #fffaf0; font-weight: 700; }
+    .eq { font-family: Inter, sans-serif; background: #fffaf0; font-size: 60px; font-weight: 700; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .stamp { font-size: 190px; color: #e63946; -webkit-text-stroke: 4px #3b2a1e; }
+    .warn { font-family: Inter, sans-serif; background: #e63946; color: #fffaf0; font-size: 58px; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .card { font-size: 46px; line-height: 1.35; color: #3b2a1e; font-weight: 700; }
+    .card small { font-size: 30px; font-weight: 400; line-height: 1.5; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+    .capbox { display: inline-block; max-width: 1500px; background: rgba(30,22,16,0.78); color: #fffaf0; font-size: 40px; font-weight: 700; padding: 10px 28px; border-radius: 18px; line-height: 1.3; }
+    .capbox b { font-size: 28px; letter-spacing: 1px; margin-right: 8px; }
+    .wipe { position: absolute; inset: 0; background: #2a9d8f; }
+  </style>
+  <div id="root" data-composition-id="part1" data-width="1920" data-height="1080">
+    <div id="part1-p8" class="clip pnl" data-start="0.00" data-duration="7.00" data-track-index="0"><img id="part1-p8-img" src="assets/panels/P08.png" alt="Panel 8"></div>
+    <div id="part1-t8-0" class="clip ov" data-start="0.20" data-duration="2.20" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t8-0-in" class="tx chapter">PART 1: FIBONACCI</span></div>
+    <div id="part1-c8-0" class="clip cap" data-start="0.50" data-duration="6.10" data-track-index="3"><span id="part1-c8-0-in" class="capbox"><b style="color:#9ff0e2">NURSE KAI</b> Lolo, let&#x27;s play some slow music. Breathe with the beat.</span></div>
+    <div id="part1-p9" class="clip pnl" data-start="7.00" data-duration="8.00" data-track-index="0"><img id="part1-p9-img" src="assets/panels/P09.png" alt="Panel 9"></div>
+    <div id="part1-t9-0" class="clip ov" data-start="8.00" data-duration="6.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t9-0-in" class="tx eq">Slow music: 60–80 beats per minute</span></div>
+    <div id="part1-c9-0" class="clip cap" data-start="7.50" data-duration="7.10" data-track-index="3"><span id="part1-c9-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Studies use slow music, around 60 to 80 beats per minute, to help patients feel less anxious.</span></div>
+    <div id="part1-p10" class="clip pnl" data-start="15.00" data-duration="8.00" data-track-index="0"><img id="part1-p10-img" src="assets/panels/P10.png" alt="Panel 10"></div>
+    <div id="part1-c10-0" class="clip cap" data-start="15.50" data-duration="2.74" data-track-index="3"><span id="part1-c10-0-in" class="capbox"><b style="color:#ffb3a7">BEAT</b> Ahh. My rhythm is slowing down.</span></div>
+    <div id="part1-c10-1" class="clip cap" data-start="18.49" data-duration="4.11" data-track-index="3"><span id="part1-c10-1-in" class="capbox"><b style="color:#ffe08a">CALC</b> Music is full of math. Let me show you.</span></div>
+    <div id="part1-p11" class="clip pnl" data-start="23.00" data-duration="8.00" data-track-index="0"><img id="part1-p11-img" src="assets/panels/P11.png" alt="Panel 11"></div>
+    <div id="part1-t11-0" class="clip ov" data-start="25.00" data-duration="5.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t11-0-in" class="tx eq">1   1   2   3   5   8   13</span></div>
+    <div id="part1-c11-0" class="clip cap" data-start="23.50" data-duration="7.10" data-track-index="3"><span id="part1-c11-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> This is the Fibonacci sequence: one, one, two, three, five, eight, thirteen.</span></div>
+    <div id="part1-p12" class="clip pnl" data-start="31.00" data-duration="8.00" data-track-index="0"><img id="part1-p12-img" src="assets/panels/P12.png" alt="Panel 12"></div>
+    <div id="part1-t12-0" class="clip ov" data-start="35.00" data-duration="3.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t12-0-in" class="tx eq">5 + 8 = 13</span></div>
+    <div id="part1-c12-0" class="clip cap" data-start="31.50" data-duration="7.10" data-track-index="3"><span id="part1-c12-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Here&#x27;s the rule: add the last two numbers. Five plus eight makes thirteen.</span></div>
+    <div id="part1-p13" class="clip pnl" data-start="39.00" data-duration="6.00" data-track-index="0"><img id="part1-p13-img" src="assets/panels/P13.png" alt="Panel 13"></div>
+    <div id="part1-t13-0" class="clip ov" data-start="40.00" data-duration="4.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t13-0-in" class="tx eq">8 + 13 = 21</span></div>
+    <div id="part1-c13-0" class="clip cap" data-start="39.50" data-duration="3.88" data-track-index="3"><span id="part1-c13-0-in" class="capbox"><b style="color:#bfe3ff">LOLO</b> Eight plus thirteen... twenty-one!</span></div>
+    <div id="part1-c13-1" class="clip cap" data-start="43.63" data-duration="0.97" data-track-index="3"><span id="part1-c13-1-in" class="capbox"><b style="color:#ffe08a">CALC</b> Correct!</span></div>
+    <div id="part1-p14" class="clip pnl" data-start="45.00" data-duration="12.00" data-track-index="0"><img id="part1-p14-img" src="assets/panels/P14.png" alt="Panel 14"></div>
+    <div id="part1-t14-0" class="clip ov" data-start="50.00" data-duration="6.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t14-0-in" class="tx eq">8 white + 5 black = 13</span></div>
+    <div id="part1-c14-0" class="clip cap" data-start="45.50" data-duration="11.10" data-track-index="3"><span id="part1-c14-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Look at one octave on a piano, from C to the next C. Thirteen keys: eight white and five black, in groups of two and three. All Fibonacci numbers.</span></div>
+    <div id="part1-p15" class="clip pnl" data-start="57.00" data-duration="9.00" data-track-index="0"><img id="part1-p15-img" src="assets/panels/P15.png" alt="Panel 15"></div>
+    <div id="part1-t15-0" class="clip ov" data-start="60.00" data-duration="5.90" data-track-index="2" style="left:180px;width:600px;top:129px;text-align:center;"><span id="part1-t15-0-in" class="tx tag">34 &amp; 55</span></div>
+    <div id="part1-t15-1" class="clip ov" data-start="63.00" data-duration="2.90" data-track-index="2" style="left:1140px;width:600px;top:129px;text-align:center;"><span id="part1-t15-1-in" class="tx tag">8 &amp; 13</span></div>
+    <div id="part1-c15-0" class="clip cap" data-start="57.50" data-duration="8.10" data-track-index="3"><span id="part1-c15-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Nature uses these numbers too. Sunflower seeds often spiral in 34 and 55 rows. Pinecones often show 8 and 13.</span></div>
+    <div id="part1-p16" class="clip pnl" data-start="66.00" data-duration="10.00" data-track-index="0"><img id="part1-p16-img" src="assets/panels/P16.png" alt="Panel 16"></div>
+    <div id="part1-t16-0" class="clip ov" data-start="69.50" data-duration="6.40" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t16-0-in" class="tx eq">21 ÷ 13 ≈ 1.615</span></div>
+    <div id="part1-t16-1" class="clip ov" data-start="72.50" data-duration="3.40" data-track-index="2" style="left:0;right:0;top:190px;text-align:center;"><span id="part1-t16-1-in" class="tx eq">34 ÷ 21 ≈ 1.619</span></div>
+    <div id="part1-c16-0" class="clip cap" data-start="66.50" data-duration="9.10" data-track-index="3"><span id="part1-c16-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Now divide each number by the one before it. Twenty-one over thirteen is about 1.615. Thirty-four over twenty-one is about 1.619.</span></div>
+    <div id="part1-p17" class="clip pnl" data-start="76.00" data-duration="7.00" data-track-index="0"><img id="part1-p17-img" src="assets/panels/P17.png" alt="Panel 17"></div>
+    <div id="part1-t17-0" class="clip ov" data-start="79.00" data-duration="3.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t17-0-in" class="tx eq">φ ≈ 1.618</span></div>
+    <div id="part1-c17-0" class="clip cap" data-start="76.50" data-duration="6.10" data-track-index="3"><span id="part1-c17-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> The answers get closer and closer to 1.618. That&#x27;s the golden ratio.</span></div>
+    <div id="part1-p18" class="clip pnl" data-start="83.00" data-duration="9.00" data-track-index="0"><img id="part1-p18-img" src="assets/panels/P18.png" alt="Panel 18"></div>
+    <div id="part1-t18-0" class="clip ov" data-start="87.00" data-duration="4.90" data-track-index="2" style="left:0;right:0;top:300px;text-align:center;"><span id="part1-t18-0-in" class="tx stamp">MYTH!</span></div>
+    <div id="part1-t18-1" class="clip ov" data-start="89.50" data-duration="2.40" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part1-t18-1-in" class="tx eq">TRUE IN MANY PLANTS</span></div>
+    <div id="part1-c18-0" class="clip cap" data-start="83.50" data-duration="3.41" data-track-index="3"><span id="part1-c18-0-in" class="capbox"><b style="color:#ffb3a7">BEAT</b> Wait, so the golden ratio is in every body part?</span></div>
+    <div id="part1-c18-1" class="clip cap" data-start="87.16" data-duration="4.44" data-track-index="3"><span id="part1-c18-1-in" class="capbox"><b style="color:#ffe08a">CALC</b> Nope, that one&#x27;s a myth. But the pattern is real in many plants.</span></div>
+    <div id="part1-p19" class="clip pnl" data-start="92.00" data-duration="6.00" data-track-index="0"><img id="part1-p19-img" src="assets/panels/P19.png" alt="Panel 19"></div>
+    <div id="part1-c19-0" class="clip cap" data-start="92.50" data-duration="5.10" data-track-index="3"><span id="part1-c19-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Slow, steady rhythm. Lolo finally falls asleep.</span></div>
+    <div id="part1-wipe" class="clip wipe" data-start="0" data-duration="0.6" data-track-index="4" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#part1-p8-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},0);
+    tl.fromTo("#part1-t8-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},0.2);
+    tl.fromTo("#part1-c8-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},0.50);
+    tl.fromTo("#part1-p9-img",{scale:1.08},{scale:1,duration:8,ease:"sine.inOut"},7);
+    tl.fromTo("#part1-t9-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},8.0);
+    tl.fromTo("#part1-c9-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},7.50);
+    tl.fromTo("#part1-p10-img",{scale:1.08,x:50},{scale:1.08,x:-50,duration:8,ease:"sine.inOut"},15);
+    tl.fromTo("#part1-c10-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},15.50);
+    tl.fromTo("#part1-c10-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},18.49);
+    tl.fromTo("#part1-p11-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},23);
+    tl.fromTo("#part1-t11-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},25.0);
+    tl.fromTo("#part1-c11-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},23.50);
+    tl.fromTo("#part1-p12-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},31);
+    tl.fromTo("#part1-t12-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},35.0);
+    tl.fromTo("#part1-c12-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},31.50);
+    tl.fromTo("#part1-p13-img",{scale:1.02},{scale:1.07,duration:6,ease:"sine.inOut"},39);
+    tl.fromTo("#part1-p13-img",{x:0},{x:12,duration:0.07,yoyo:true,repeat:3,ease:"none"},40.0);
+    tl.fromTo("#part1-t13-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},40.0);
+    tl.fromTo("#part1-c13-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},39.50);
+    tl.fromTo("#part1-c13-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},43.63);
+    tl.fromTo("#part1-p14-img",{scale:1.08,x:50},{scale:1.08,x:-50,duration:12,ease:"sine.inOut"},45);
+    tl.fromTo("#part1-t14-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},50.0);
+    tl.fromTo("#part1-c14-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},45.50);
+    tl.fromTo("#part1-p15-img",{scale:1},{scale:1.08,duration:9,ease:"sine.inOut"},57);
+    tl.fromTo("#part1-t15-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},60.0);
+    tl.fromTo("#part1-t15-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},63.0);
+    tl.fromTo("#part1-c15-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},57.50);
+    tl.fromTo("#part1-p16-img",{scale:1},{scale:1.08,duration:10,ease:"sine.inOut"},66);
+    tl.fromTo("#part1-t16-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},69.5);
+    tl.fromTo("#part1-t16-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},72.5);
+    tl.fromTo("#part1-c16-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},66.50);
+    tl.fromTo("#part1-p17-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},76);
+    tl.fromTo("#part1-t17-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},79.0);
+    tl.fromTo("#part1-c17-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},76.50);
+    tl.fromTo("#part1-p18-img",{scale:1.02},{scale:1.07,duration:9,ease:"sine.inOut"},83);
+    tl.fromTo("#part1-p18-img",{x:0},{x:12,duration:0.07,yoyo:true,repeat:3,ease:"none"},84.0);
+    tl.fromTo("#part1-t18-0-in",{scale:2.2,opacity:0,rotation:-12},{scale:1,opacity:1,rotation:-8,duration:0.25,ease:"power3.in"},87.0);
+    tl.fromTo("#part1-t18-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},89.5);
+    tl.fromTo("#part1-c18-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},83.50);
+    tl.fromTo("#part1-c18-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},87.16);
+    tl.fromTo("#part1-p19-img",{scale:1.08},{scale:1,duration:6,ease:"sine.inOut"},92);
+    tl.fromTo("#part1-c19-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},92.50);
+    tl.fromTo("#part1-wipe",{x:0},{x:2000,duration:0.55,ease:"power2.in"},0);
+    window.__timelines["part1"] = tl;
+  </script>
+</template>

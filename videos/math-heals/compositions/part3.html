@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #fdf6e3; overflow: hidden; font-family: Nunito, sans-serif; }
+    .pnl { position: absolute; inset: 0; overflow: hidden; }
+    .pnl img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .ov { position: absolute; }
+    .tx { display: inline-block; color: #3b2a1e; font-weight: 900; }
+    .title { font-size: 120px; line-height: 1.05; color: #fffaf0; letter-spacing: 2px; text-shadow: 0 6px 0 #3b2a1e, 0 0 2px #3b2a1e; -webkit-text-stroke: 3px #3b2a1e; }
+    .chapter { background: #2a9d8f; color: #fffaf0; font-size: 56px; padding: 14px 44px; border-radius: 60px; border: 5px solid #3b2a1e; }
+    .tag { background: #fffaf0; font-size: 44px; padding: 8px 28px; border-radius: 40px; border: 4px solid #3b2a1e; }
+    .door { font-size: 110px; color: #fffaf0; -webkit-text-stroke: 3px #3b2a1e; }
+    .chalk { font-family: Inter, sans-serif; font-size: 72px; color: #fffaf0; font-weight: 700; }
+    .eq { font-family: Inter, sans-serif; background: #fffaf0; font-size: 60px; font-weight: 700; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .stamp { font-size: 190px; color: #e63946; -webkit-text-stroke: 4px #3b2a1e; }
+    .warn { font-family: Inter, sans-serif; background: #e63946; color: #fffaf0; font-size: 58px; padding: 12px 40px; border-radius: 26px; border: 5px solid #3b2a1e; }
+    .card { font-size: 46px; line-height: 1.35; color: #3b2a1e; font-weight: 700; }
+    .card small { font-size: 30px; font-weight: 400; line-height: 1.5; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+    .capbox { display: inline-block; max-width: 1500px; background: rgba(30,22,16,0.78); color: #fffaf0; font-size: 40px; font-weight: 700; padding: 10px 28px; border-radius: 18px; line-height: 1.3; }
+    .capbox b { font-size: 28px; letter-spacing: 1px; margin-right: 8px; }
+    .wipe { position: absolute; inset: 0; background: #2a9d8f; }
+  </style>
+  <div id="root" data-composition-id="part3" data-width="1920" data-height="1080">
+    <div id="part3-p32" class="clip pnl" data-start="0.00" data-duration="7.00" data-track-index="0"><img id="part3-p32-img" src="assets/panels/P32.png" alt="Panel 32"></div>
+    <div id="part3-t32-0" class="clip ov" data-start="0.20" data-duration="2.20" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t32-0-in" class="tx chapter">PART 3: LINEAR PROGRAMMING</span></div>
+    <div id="part3-c32-0" class="clip cap" data-start="0.50" data-duration="6.10" data-track-index="3"><span id="part3-c32-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Part three: linear programming. It&#x27;s lunchtime, and Lolo needs protein to heal.</span></div>
+    <div id="part3-p33" class="clip pnl" data-start="7.00" data-duration="8.00" data-track-index="0"><img id="part3-p33-img" src="assets/panels/P33.png" alt="Panel 33"></div>
+    <div id="part3-t33-0" class="clip ov" data-start="10.00" data-duration="4.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t33-0-in" class="tx eq">1 egg: 6 g protein, 80 kcal</span></div>
+    <div id="part3-c33-0" class="clip cap" data-start="7.50" data-duration="7.10" data-track-index="3"><span id="part3-c33-0-in" class="capbox"><b style="color:#9ff0e2">NURSE KAI</b> Lolo&#x27;s snacks are eggs and milk. One egg has about 6 grams of protein and 80 calories.</span></div>
+    <div id="part3-p34" class="clip pnl" data-start="15.00" data-duration="7.00" data-track-index="0"><img id="part3-p34-img" src="assets/panels/P34.png" alt="Panel 34"></div>
+    <div id="part3-t34-0" class="clip ov" data-start="17.00" data-duration="4.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t34-0-in" class="tx eq">1 milk: 8 g protein, 120 kcal</span></div>
+    <div id="part3-c34-0" class="clip cap" data-start="15.50" data-duration="6.10" data-track-index="3"><span id="part3-c34-0-in" class="capbox"><b style="color:#9ff0e2">NURSE KAI</b> One glass of milk has 8 grams of protein and about 120 calories.</span></div>
+    <div id="part3-p35" class="clip pnl" data-start="22.00" data-duration="10.00" data-track-index="0"><img id="part3-p35-img" src="assets/panels/P35.png" alt="Panel 35"></div>
+    <div id="part3-t35-0" class="clip ov" data-start="24.00" data-duration="7.90" data-track-index="2" style="left:314px;width:600px;top:151px;text-align:center;"><span id="part3-t35-0-in" class="tx tag">MAX 600 kcal</span></div>
+    <div id="part3-t35-1" class="clip ov" data-start="26.00" data-duration="5.90" data-track-index="2" style="left:1044px;width:600px;top:151px;text-align:center;"><span id="part3-t35-1-in" class="tx tag">MAX 6 SERVINGS</span></div>
+    <div id="part3-c35-0" class="clip cap" data-start="22.50" data-duration="6.64" data-track-index="3"><span id="part3-c35-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> But there are limits: no more than 600 calories, and no more than 6 servings.</span></div>
+    <div id="part3-c35-1" class="clip cap" data-start="29.39" data-duration="2.21" data-track-index="3"><span id="part3-c35-1-in" class="capbox"><b style="color:#bfe3ff">LOLO</b> So how many of each?</span></div>
+    <div id="part3-p36" class="clip pnl" data-start="32.00" data-duration="8.00" data-track-index="0"><img id="part3-p36-img" src="assets/panels/P36.png" alt="Panel 36"></div>
+    <div id="part3-t36-0" class="clip ov" data-start="36.50" data-duration="3.40" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t36-0-in" class="tx eq">x = eggs    y = glasses of milk</span></div>
+    <div id="part3-c36-0" class="clip cap" data-start="32.50" data-duration="7.10" data-track-index="3"><span id="part3-c36-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Linear programming finds the best answer inside the limits. Let x be eggs and y be glasses of milk.</span></div>
+    <div id="part3-p37" class="clip pnl" data-start="40.00" data-duration="7.00" data-track-index="0"><img id="part3-p37-img" src="assets/panels/P37.png" alt="Panel 37"></div>
+    <div id="part3-t37-0" class="clip ov" data-start="42.00" data-duration="4.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t37-0-in" class="tx eq">Maximize  P = 6x + 8y</span></div>
+    <div id="part3-c37-0" class="clip cap" data-start="40.50" data-duration="6.10" data-track-index="3"><span id="part3-c37-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Our goal: maximize protein. P equals 6x plus 8y.</span></div>
+    <div id="part3-p38" class="clip pnl" data-start="47.00" data-duration="9.00" data-track-index="0"><img id="part3-p38-img" src="assets/panels/P38.png" alt="Panel 38"></div>
+    <div id="part3-t38-0" class="clip ov" data-start="48.00" data-duration="7.90" data-track-index="2" style="left:150px;top:150px;"><span id="part3-t38-0-in" class="tx chalk">80x + 120y ≤ 600</span></div>
+    <div id="part3-t38-1" class="clip ov" data-start="51.00" data-duration="4.90" data-track-index="2" style="left:150px;top:265px;"><span id="part3-t38-1-in" class="tx chalk">x + y ≤ 6</span></div>
+    <div id="part3-t38-2" class="clip ov" data-start="53.50" data-duration="2.40" data-track-index="2" style="left:150px;top:380px;"><span id="part3-t38-2-in" class="tx chalk">x ≥ 0,  y ≥ 0</span></div>
+    <div id="part3-c38-0" class="clip cap" data-start="47.50" data-duration="8.10" data-track-index="3"><span id="part3-c38-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> Calories: 80x plus 120y is at most 600. Servings: x plus y is at most 6. And no negative snacks.</span></div>
+    <div id="part3-p39" class="clip pnl" data-start="56.00" data-duration="10.00" data-track-index="0"><img id="part3-p39-img" src="assets/panels/P39.png" alt="Panel 39"></div>
+    <div id="part3-t39-0" class="clip ov" data-start="59.00" data-duration="6.90" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t39-0-in" class="tx eq">Calories: (7.5, 0) and (0, 5)</span></div>
+    <div id="part3-t39-1" class="clip ov" data-start="62.50" data-duration="3.40" data-track-index="2" style="left:0;right:0;top:190px;text-align:center;"><span id="part3-t39-1-in" class="tx eq">Servings: (6, 0) and (0, 6)</span></div>
+    <div id="part3-c39-0" class="clip cap" data-start="56.50" data-duration="9.10" data-track-index="3"><span id="part3-c39-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Graph both lines. The calorie line crosses at x 7.5 and y 5. The servings line crosses at x 6 and y 6.</span></div>
+    <div id="part3-p40" class="clip pnl" data-start="66.00" data-duration="9.00" data-track-index="0"><img id="part3-p40-img" src="assets/panels/P40.png" alt="Panel 40"></div>
+    <div id="part3-t40-0" class="clip ov" data-start="67.50" data-duration="7.40" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t40-0-in" class="tx eq">FEASIBLE REGION</span></div>
+    <div id="part3-c40-0" class="clip cap" data-start="66.50" data-duration="8.10" data-track-index="3"><span id="part3-c40-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> The shaded area is the feasible region: every snack plan that follows both rules. The best answer sits on a corner.</span></div>
+    <div id="part3-p41" class="clip pnl" data-start="75.00" data-duration="9.00" data-track-index="0"><img id="part3-p41-img" src="assets/panels/P41.png" alt="Panel 41"></div>
+    <div id="part3-t41-0" class="clip ov" data-start="77.00" data-duration="6.90" data-track-index="2" style="left:150px;top:150px;"><span id="part3-t41-0-in" class="tx chalk">(0,0) = 0</span></div>
+    <div id="part3-t41-1" class="clip ov" data-start="78.50" data-duration="5.40" data-track-index="2" style="left:150px;top:265px;"><span id="part3-t41-1-in" class="tx chalk">(6,0) = 36</span></div>
+    <div id="part3-t41-2" class="clip ov" data-start="80.00" data-duration="3.90" data-track-index="2" style="left:150px;top:380px;"><span id="part3-t41-2-in" class="tx chalk">(0,5) = 40</span></div>
+    <div id="part3-t41-3" class="clip ov" data-start="81.50" data-duration="2.40" data-track-index="2" style="left:150px;top:495px;"><span id="part3-t41-3-in" class="tx chalk">(3,3) = 42!</span></div>
+    <div id="part3-c41-0" class="clip cap" data-start="75.50" data-duration="8.10" data-track-index="3"><span id="part3-c41-0-in" class="capbox"><b style="color:#ffe08a">CALC</b> Test each corner. Zero, zero gives 0 grams. Six eggs: 36. Five milks: 40. Three and three: 42!</span></div>
+    <div id="part3-p42" class="clip pnl" data-start="84.00" data-duration="8.00" data-track-index="0"><img id="part3-p42-img" src="assets/panels/P42.png" alt="Panel 42"></div>
+    <div id="part3-t42-0" class="clip ov" data-start="85.50" data-duration="6.40" data-track-index="2" style="left:0;right:0;top:70px;text-align:center;"><span id="part3-t42-0-in" class="tx eq">3 eggs + 3 milk = 42 g protein, 600 kcal</span></div>
+    <div id="part3-c42-0" class="clip cap" data-start="84.50" data-duration="7.10" data-track-index="3"><span id="part3-c42-0-in" class="capbox"><b style="color:#fdf6e3">NARRATOR</b> The winner: 3 eggs and 3 glasses of milk. That&#x27;s 42 grams of protein at exactly 600 calories.</span></div>
+    <div id="part3-p43" class="clip pnl" data-start="92.00" data-duration="7.00" data-track-index="0"><img id="part3-p43-img" src="assets/panels/P43.png" alt="Panel 43"></div>
+    <div id="part3-c43-0" class="clip cap" data-start="92.50" data-duration="2.66" data-track-index="3"><span id="part3-c43-0-in" class="capbox"><b style="color:#bfe3ff">LOLO</b> <i>Masarap, at may math pa!</i><br>Delicious, and there&#x27;s math too!</span></div>
+    <div id="part3-c43-1" class="clip cap" data-start="95.41" data-duration="3.19" data-track-index="3"><span id="part3-c43-1-in" class="capbox"><b style="color:#9ff0e2">NURSE KAI</b> Protein helps your body heal, Lolo.</span></div>
+    <div id="part3-wipe" class="clip wipe" data-start="0" data-duration="0.6" data-track-index="4" data-layout-ignore></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#part3-p32-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},0);
+    tl.fromTo("#part3-t32-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},0.2);
+    tl.fromTo("#part3-c32-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},0.50);
+    tl.fromTo("#part3-p33-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},7);
+    tl.fromTo("#part3-t33-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},10.0);
+    tl.fromTo("#part3-c33-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},7.50);
+    tl.fromTo("#part3-p34-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},15);
+    tl.fromTo("#part3-t34-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},17.0);
+    tl.fromTo("#part3-c34-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},15.50);
+    tl.fromTo("#part3-p35-img",{scale:1.02},{scale:1.07,duration:10,ease:"sine.inOut"},22);
+    tl.fromTo("#part3-p35-img",{x:0},{x:12,duration:0.07,yoyo:true,repeat:3,ease:"none"},23.0);
+    tl.fromTo("#part3-t35-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},24.0);
+    tl.fromTo("#part3-t35-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},26.0);
+    tl.fromTo("#part3-c35-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},22.50);
+    tl.fromTo("#part3-c35-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},29.39);
+    tl.fromTo("#part3-p36-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},32);
+    tl.fromTo("#part3-t36-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},36.5);
+    tl.fromTo("#part3-c36-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},32.50);
+    tl.fromTo("#part3-p37-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},40);
+    tl.fromTo("#part3-t37-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},42.0);
+    tl.fromTo("#part3-c37-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},40.50);
+    tl.fromTo("#part3-p38-img",{scale:1.08,x:50},{scale:1.08,x:-50,duration:9,ease:"sine.inOut"},47);
+    tl.fromTo("#part3-t38-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},48.0);
+    tl.fromTo("#part3-t38-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},51.0);
+    tl.fromTo("#part3-t38-2-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},53.5);
+    tl.fromTo("#part3-c38-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},47.50);
+    tl.fromTo("#part3-p39-img",{scale:1},{scale:1.08,duration:10,ease:"sine.inOut"},56);
+    tl.fromTo("#part3-t39-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},59.0);
+    tl.fromTo("#part3-t39-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},62.5);
+    tl.fromTo("#part3-c39-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},56.50);
+    tl.fromTo("#part3-p40-img",{scale:1.08},{scale:1,duration:9,ease:"sine.inOut"},66);
+    tl.fromTo("#part3-t40-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},67.5);
+    tl.fromTo("#part3-c40-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},66.50);
+    tl.fromTo("#part3-p41-img",{scale:1.02},{scale:1.07,duration:9,ease:"sine.inOut"},75);
+    tl.fromTo("#part3-p41-img",{x:0},{x:12,duration:0.07,yoyo:true,repeat:3,ease:"none"},76.0);
+    tl.fromTo("#part3-t41-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},77.0);
+    tl.fromTo("#part3-t41-1-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},78.5);
+    tl.fromTo("#part3-t41-2-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},80.0);
+    tl.fromTo("#part3-t41-3-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},81.5);
+    tl.fromTo("#part3-c41-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},75.50);
+    tl.fromTo("#part3-p42-img",{scale:1},{scale:1.08,duration:8,ease:"sine.inOut"},84);
+    tl.fromTo("#part3-t42-0-in",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.35,ease:"back.out(2)"},85.5);
+    tl.fromTo("#part3-c42-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},84.50);
+    tl.fromTo("#part3-p43-img",{scale:1},{scale:1.08,duration:7,ease:"sine.inOut"},92);
+    tl.fromTo("#part3-c43-0-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},92.50);
+    tl.fromTo("#part3-c43-1-in",{opacity:0,y:8},{opacity:1,y:0,duration:0.18,ease:"power2.out"},95.41);
+    tl.fromTo("#part3-wipe",{x:0},{x:2000,duration:0.55,ease:"power2.in"},0);
+    window.__timelines["part3"] = tl;
+  </script>
+</template>
