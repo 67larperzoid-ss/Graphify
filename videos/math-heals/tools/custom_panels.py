@@ -1,5 +1,5 @@
 """Code-drawn panels (graph, recap wall, credits, end card). Each returns (html, tweens) with local times starting at `st`."""
-X0, Y0, SX, SY = 260, 960, 125, 110
+X0, Y0, SX, SY = 260, 845, 125, 100
 def gx(v): return X0 + SX * v
 def gy(v): return Y0 - SY * v
 CORNERS = [(0, 0), (6, 0), (0, 5), (3, 3)]
@@ -27,23 +27,25 @@ def graph_svg(i, fill=False, dots=False, lines_id=True):
             f'.tk{{font:700 30px Inter,sans-serif;fill:#7a6650;text-anchor:middle}}.axl{{font:900 44px Inter,sans-serif;fill:#3b2a1e}}</style>'
             f'{grid}{poly}{axes}{ticks}{l1}{l2}{d}</svg>')
 
+RATIO = {}  # panel length ratio after re-timing to the recorded voices
+
 def panel(n, i, st, d):
     """Return (inner_html, tweens) or None if panel n is not custom."""
-    tw = []
+    tw = []; r = RATIO.get(n, 1.0)
     if n == 39:
         h = graph_svg(i) + sprite(f'{i}-calc', 'calc', 1440, 420, 400)
-        tw += [f'tl.fromTo("#{i}-cal",{{attr:{{x2:{gx(0)},y2:{gy(5)}}}}},{{attr:{{x2:{gx(7.5)},y2:{gy(0)}}},duration:1.6,ease:"power1.inOut"}},{st+1.0});',
-               f'tl.fromTo("#{i}-srv",{{attr:{{x2:{gx(0)},y2:{gy(6)}}}}},{{attr:{{x2:{gx(6)},y2:{gy(0)}}},duration:1.6,ease:"power1.inOut"}},{st+4.0});',
+        tw += [f'tl.fromTo("#{i}-cal",{{attr:{{x2:{gx(0)},y2:{gy(5)}}}}},{{attr:{{x2:{gx(7.5)},y2:{gy(0)}}},duration:1.6,ease:"power1.inOut"}},{st+1.0*r});',
+               f'tl.fromTo("#{i}-srv",{{attr:{{x2:{gx(0)},y2:{gy(6)}}}}},{{attr:{{x2:{gx(6)},y2:{gy(0)}}},duration:1.6,ease:"power1.inOut"}},{st+4.0*r});',
                f'tl.fromTo("#{i}-calc",{{y:0}},{{y:-18,duration:0.4,yoyo:true,repeat:5,ease:"sine.inOut"}},{st+0.5});']
         return h, tw
     if n == 40:
         h = graph_svg(i, fill=True, dots=True) + sprite(f'{i}-beat', 'beat', gx(0.6), gy(1.9), 230)
         tw += [f'tl.fromTo("#{i}-region",{{opacity:0}},{{opacity:1,duration:1.0,ease:"power2.out"}},{st+1.0});']
-        tw += [f'tl.fromTo("#{i}-d{k}",{{attr:{{r:0}}}},{{attr:{{r:{26 if k==3 else 18}}},duration:0.35,ease:"back.out(2)"}},{st+5.0+0.3*k});' for k in range(4)]
+        tw += [f'tl.fromTo("#{i}-d{k}",{{attr:{{r:0}}}},{{attr:{{r:{26 if k==3 else 18}}},duration:0.35,ease:"back.out(2)"}},{st+5.0*r+0.3*k});' for k in range(4)]
         return h, tw
     if n == 41:
         h = graph_svg(i, fill=True, dots=True) + sprite(f'{i}-calc', 'calc', gx(0) - 110, gy(0) - 230, 220)
-        times = [2.0, 3.5, 5.0, 6.5]
+        times = [2.0 * r, 3.5 * r, 5.0 * r, 6.5 * r]
         for k, (a, b) in enumerate(CORNERS):
             tx, ty = gx(a) - gx(0), gy(b) - gy(0)
             tw.append(f'tl.to("#{i}-calc",{{x:{tx},y:{ty},duration:0.45,ease:"power2.inOut"}},{st+times[k]-0.5});')
@@ -69,12 +71,12 @@ def panel(n, i, st, d):
              card(2, f'<div class="minig">{mini}</div>'))
         if n == 44:
             h += sprite(f'{i}-beat', 'beat', 240, 560, 360)
-            tw += [f'tl.fromTo("#{i}-k0",{{scale:1}},{{scale:1.08,duration:0.4,ease:"back.out(2)"}},{st+3.0});']
+            tw += [f'tl.fromTo("#{i}-k0",{{scale:1}},{{scale:1.08,duration:0.4,ease:"back.out(2)"}},{st+3.0*r});']
         else:
             h += sprite(f'{i}-calc', 'calc', 790, 560, 360) + sprite(f'{i}-lolo', 'lolo', 1380, 540, 400)
             tw += [f'tl.fromTo("#{i}-k1",{{scale:1}},{{scale:1.08,duration:0.4,ease:"back.out(2)"}},{st+0.5});',
-                   f'tl.fromTo("#{i}-k1",{{scale:1.08}},{{scale:1,duration:0.4}},{st+3.2});',
-                   f'tl.fromTo("#{i}-k2",{{scale:1}},{{scale:1.08,duration:0.4,ease:"back.out(2)"}},{st+3.5});']
+                   f'tl.fromTo("#{i}-k1",{{scale:1.08}},{{scale:1,duration:0.4}},{st+3.2*r});',
+                   f'tl.fromTo("#{i}-k2",{{scale:1}},{{scale:1.08,duration:0.4,ease:"back.out(2)"}},{st+3.5*r});']
         return h, tw
     if n == 33:
         h = f'<img id="{i}-z" src="assets/panels/P34.png" alt="egg" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">'

@@ -10,12 +10,52 @@ VO_ON = os.path.exists(f'{PROJ}/assets/vo')   # voice clips present later
 SCENES = [('intro', 1, 7), ('part1', 8, 19), ('part2', 20, 31), ('part3', 32, 43), ('outro', 44, 50)]
 panels = {p[0]: dict(n=p[0], s=ts(p[1]), e=ts(p[2]), cam=p[3], vo=p[4], txt=p[5], sfx=p[6]) for p in P}
 TOTAL = 390
+# Re-timing from the recorded voices (vo_build.py): panels are cut to fit their lines.
+RT = json.load(open(f'{K}/retime.json')) if os.path.exists(f'{K}/retime.json') else None
+VOT = json.load(open(f'{K}/vo_times.json')) if RT else []
+if RT:
+    RT['new'][-1] = TOTAL
+    for n, p in panels.items():
+        od = p['e'] - p['s']; p['s'], p['e'] = RT['new'][n - 1], RT['new'][n]; nd = p['e'] - p['s']
+        r = nd / od; CP.RATIO[n] = r
+        p['txt'] = [(min(off * r, max(0.2, nd - 2.1)) if off > 0.5 else off, t, st) for off, t, st in p['txt']]
+def W(t):
+    if not RT: return t
+    import numpy as _np
+    return float(_np.interp(t, RT['old'], RT['new']))
 esc = lambda s: html.escape(s).replace('\n', '<br>')
 
 SPEAKER_COL = {'Narrator': '#fdf6e3', 'Nurse Kai': '#9ff0e2', 'Beat': '#ffb3a7', 'Calc': '#ffe08a', 'Lolo': '#bfe3ff'}
 ICON_X = [0.19, 0.32, 0.445, 0.57, 0.70, 0.83]
 
+def _chunks(text, n_max=12):
+    # split a line into subtitle chunks of 1-2 short lines (sentence first, then by length)
+    import re as _re
+    parts = [x.strip() for x in _re.split(r'(?<=[.!?:])\s+', text) if x.strip()]
+    out = []
+    for x in parts:
+        w = x.split()
+        while len(w) > n_max:
+            k = len(w) // 2 if len(w) <= 2 * n_max else n_max
+            out.append(' '.join(w[:k])); w = w[k:]
+        if w:
+            if out and len(out[-1].split()) + len(w) <= 6: out[-1] += ' ' + ' '.join(w)
+            else: out.append(' '.join(w))
+    return out
+
 def caption_cues(p):
+    if VOT:
+        out = []
+        for v in [v for v in VOT if v['panel'] == p['n']]:
+            spk, line, *sub = p['vo'][v['line']]
+            t0 = v['start'] - p['s']; dur = v['dur']
+            if sub:
+                out.append((t0, dur + 0.25, spk, f'<i>{esc(line)}</i><br>{esc(sub[0])}')); continue
+            ch = _chunks(line); tot = sum(len(c) for c in ch); t = t0
+            for k, c in enumerate(ch):
+                cd = dur * len(c) / tot
+                out.append((t, cd + (0.25 if k == len(ch) - 1 else 0), spk, esc(c))); t += cd
+        return out
     d = p['e'] - p['s']; lines = p['vo']
     if not lines: return []
     words = [len(l[1].split()) for l in lines]; tot = sum(words)
@@ -60,8 +100,11 @@ def text_el(sid, n, k, start, dur, text, style):
         css = 'left:120px;top:110px;width:1150px;'; inner_cls = 'tx card'
         if style == 'credits':
             inner_cls = 'tx card light'
-            text = ('<b>MATH THAT HEALS YOU UP</b><br><br>Voices<br>Narrator: Matt<br>Nurse Kai: Luis<br>Beat: Seb<br>Calc: Uno<br>Lolo Tino: Vosh'
-                    '<br><br>Script: Ryan Castro<br>Illustrations: Canva AI<br>Music: Cardboard library')
+            text = ('<b>MATH THAT HEALS YOU UP</b><br><small>Voices: Matt (Narrator), Louise (Nurse Kai), Seb (Beat), Uno (Calc), Vosh (Lolo Tino)<br>'
+                    'Script: Ryan Castro &nbsp;·&nbsp; Illustrations: Canva AI image generation<br><br>'
+                    'Music (Cardboard music library): &ldquo;Play&rdquo; by Qube; &ldquo;Main Road&rdquo; and &ldquo;Lift Me Up&rdquo; by Mark July; '
+                    '&ldquo;Bust A Move&rdquo; by Stan Town<br>'
+                    'Sound effects: Cardboard SFX library, plus original sounds made for this video</small>')
         else:
             text = ('<b>REFERENCES</b><br><small>Aroor, Singh &amp; Goldstein (2017). BE-FAST. <i>Stroke</i>, 48(2).<br>'
                     'Bradt, Dileo &amp; Shim (2013). Music interventions for preoperative anxiety. Cochrane.<br>'
@@ -117,6 +160,11 @@ def scene(sid, a, b):
             els.append(f'<div id="{ci}" class="clip cap" data-start="{st+t:.2f}" data-duration="{cd:.2f}" data-track-index="3">'
                        f'<span id="{ci}-in" class="capbox"><b style="color:{col}">{esc(spk.upper())}</b> {text}</span></div>')
             tw.append(f'tl.fromTo("#{ci}-in",{{opacity:0,y:8}},{{opacity:1,y:0,duration:0.18,ease:"power2.out"}},{st+t:.2f});')
+    FADE = {'part1': (W(151.6), '#ffffff', 0.9), 'part2': (W(251.0), '#fdf6e3', 0.9)}
+    if sid in FADE:
+        at, col, fd = FADE[sid]; at -= s0
+        els.append(f'<div id="{sid}-fade" class="clip" data-start="{at:.2f}" data-duration="{dur-at:.2f}" data-track-index="5" data-layout-ignore style="position:absolute;inset:0;background:{col};opacity:0"></div>')
+        tw.append(f'tl.fromTo("#{sid}-fade",{{opacity:0}},{{opacity:1,duration:{fd},ease:"sine.in"}},{at:.2f});')
     if sid != 'intro':
         els.append(f'<div id="{sid}-wipe" class="clip wipe" data-start="0" data-duration="0.6" data-track-index="4" data-layout-ignore></div>')
         tw.append(f'tl.fromTo("#{sid}-wipe",{{x:0}},{{x:2000,duration:0.55,ease:"power2.in"}},0);')
@@ -165,63 +213,21 @@ for sid, a, b in SCENES:
     hosts.append(f'<div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" data-start="{s0}" data-duration="{dur}" '
                  f'data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>')
 
-# ---- audio ----
-SFX = {'pop': 'pop.wav', 'ding': 'ding-digital-reveal.mp3', 'whoosh': 'whoosh-clap-soft.mp3', 'beep': 'beep.wav', 'xylo': 'xylo.wav',
-       'clack': 'impact-soft-heavy-1.mp3', 'clunk': 'impact-soft-heavy-1.mp3', 'drum': 'impact-soft-heavy-1.mp3', 'boing': 'impact-soft-heavy-1.mp3',
-       'buzz': 'ui-error-1.mp3', 'warn': 'ui-error-1.mp3', 'sparkle': 'ui-glass-chime.mp3', 'shing': 'ui-glass-chime.mp3', 'shimmer': 'shimmer.wav',
-       'snore': 'snore.wav', 'tap': 'tick.wav', 'tick': 'tick.wav', 'chalk': 'tick.wav', 'marker': 'tick.wav', 'fanfare': 'ding-bell-swoop.mp3',
-       'tada': 'ding-bell-swoop.mp3', 'confetti': 'ding-bell-swoop.mp3', 'cheer': 'ding-bell-swoop.mp3', 'hit': 'ding-bell-swoop.mp3',
-       'heartfast': 'heartbeat-cinematic.mp3', 'slide': 'whoosh-clap-soft.mp3', 'clink': 'ui-glass-chime.mp3'}
-GAIN = {'heartfast': 0.5, 'snore': 0.5, 'tick': 0.35, 'tap': 0.35, 'chalk': 0.3, 'marker': 0.3, 'beep': 0.3, 'pop': 0.45}
+# ---- audio: one pre-mixed track (many <audio> elements stall the renderer) ----
 import subprocess
-DUR = {}
-def fdur(f):
-    if f not in DUR:
-        DUR[f] = float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f'{PROJ}/assets/sfx/{f}'],capture_output=True,text=True).stdout.strip())
-    return DUR[f]
-aud, k = [], 0
-for p in panels.values():
-    for cue in p['sfx']:
-        name, _, at = cue.partition('@')
-        times = [float(at)] if at else ([0.5, 2.0, 3.5, 5.0] if name == 'monitor' else [0.3])
-        if name == 'monitor': name = 'beep'
-        if name not in SFX: continue
-        for t in times:
-            k += 1
-            aud.append(f'<audio id="sfx{k}" src="assets/sfx/{SFX[name]}" data-start="{p["s"]+t:.2f}" data-duration="{fdur(SFX[name]):.2f}" data-track-index="11" data-volume="{GAIN.get(name, 0.55)}"></audio>')
-MV = 0.22 if VO_ON else 0.42
-MUSIC = [('m-theme', 'play.mp3', 20, 35, 0), ('m-lullaby', 'main-road-mark-july.mp3', 55, 98, 0), ('m-strings', 'lift-me-up-mark-july.mp3', 153, 99, 0),
-         ('m-marimba', 'bust-a-move.mp3', 252, 96, 0), ('m-finale', 'play.mp3', 351, 39, 26)]
-for mid, f, st, d, ms in MUSIC:
-    aud.append(f'<audio id="{mid}" src="assets/music/{f}" data-start="{st}" data-duration="{d}" data-media-start="{ms}" data-track-index="10" '
-               f'data-volume="{MV}" data-fade-in="1.5" data-fade-out="2"></audio>')
-if VO_ON:
-    for f in sorted(os.listdir(f'{PROJ}/assets/vo')):
-        m = re.match(r'(\d+\.\d+)_', f)
-        if m:
-            aud.append(f'<audio id="vo-{f.split(".")[0].replace("_","-")}" src="assets/vo/{f}" data-start="{m.group(1)}" data-track-index="12" data-volume="1"></audio>')
-
-# ---- pre-mix every cue into one track (many <audio> elements stall the renderer) ----
 import numpy as np
-SR = 48000
-def load(path, ms=0.0, d=None):
-    cmd = ['ffmpeg','-v','error','-ss',str(ms),'-i',path] + (['-t',str(d)] if d else []) + ['-f','f32le','-ac','2','-ar',str(SR),'-']
-    return np.frombuffer(subprocess.run(cmd,capture_output=True).stdout, dtype=np.float32).reshape(-1,2).copy()
-mix = np.zeros((int(TOTAL*SR)+SR, 2), np.float32)
-def place(x, st, vol, fi=0, fo=0):
-    n = len(x); x = x*vol
-    if fi: m=min(n,int(fi*SR)); x[:m] *= np.linspace(0,1,m)[:,None]
-    if fo: m=min(n,int(fo*SR)); x[n-m:] *= np.linspace(1,0,m)[:,None]
-    i = int(st*SR); x = x[:len(mix)-i]; mix[i:i+len(x)] += x
-for a in aud:
-    src = re.search(r'src="([^"]+)"', a).group(1); g = lambda k, d=None: (re.search(k+r'="([^"]+)"', a) or [None, d])[1]
-    place(load(f'{PROJ}/{src}', float(g('data-media-start', 0)), float(g('data-duration')) if g('data-duration') else None),
-          float(g('data-start')), float(g('data-volume', 1)), float(g('data-fade-in', 0)), float(g('data-fade-out', 0)))
-mix = mix[:int(TOTAL*SR)]
-raw = f'{PROJ}/assets/mix_raw.f32'; mix.tofile(raw)
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','2','-ar',str(SR),'-i',raw,'-af','loudnorm=I=-16:TP=-1.5:LRA=11',
-                '-ar',str(SR),'-c:a','pcm_s16le',f'{PROJ}/assets/mix.wav'],check=True)
-os.remove(raw)
+import sound as SND
+MV = 0.30 if VO_ON else 0.42
+mix = SND.build(PROJ, TOTAL, MV, f'{PROJ}/assets/vo' if VO_ON else None, warp=W)
+raw = f'{PROJ}/assets/mix_raw.f32'; mix.astype(np.float32).tofile(raw)
+# two-pass linear loudness normalization (single-pass loudnorm is dynamic and flattens quiet scenes)
+_inp = ['-f','f32le','-ac','2','-ar',str(SND.SR),'-i',raw]
+_m = json.loads(re.search(r'\{[^{}]*\}\s*$', subprocess.run(['ffmpeg','-hide_banner','-y'] + _inp + ['-af','loudnorm=I=-16:TP=-1.5:LRA=20:print_format=json','-f','null','-'],
+               capture_output=True, text=True).stderr).group(0))
+_ln = (f"loudnorm=I=-16:TP=-1.5:LRA=20:linear=true:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:"
+       f"measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}")
+subprocess.run(['ffmpeg','-v','error','-y'] + _inp + ['-af',_ln,'-ar',str(SND.SR),'-c:a','pcm_s16le',f'{PROJ}/assets/mix.wav'],check=True)
+os.remove(raw); k = len(SND.cues())
 aud = [f'<audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{TOTAL}" data-track-index="10" data-volume="1"></audio>']
 
 index = f'''<!doctype html>
@@ -255,7 +261,7 @@ for sid, a, b in SCENES:
     d = panels[b]['e'] - panels[a]['s']
     h = [x for x in hosts if f'id="{sid}"' in x][0]
     h = re.sub(r'data-start="[\d.]+"', 'data-start="0"', h, count=1)
-    t = re.sub(r'<div id="root"(.*?)data-duration="[\d.]+"', lambda m: f'<div id="root"{m.group(1)}data-duration="{d}"', index, 1)
+    t = re.sub(r'<div id="root"(.*?)data-duration="[\d.]+"', lambda m: f'<div id="root"{m.group(1)}data-duration="{d}"', index, count=1)
     t = re.sub(r'(<div id="root"[^>]*>).*?(\s*</div>\s*<script>)', lambda m: m.group(1) + '\n      ' + h + m.group(2), t, count=1, flags=re.S)
     open(f'{PROJ}/_scene_{sid}.html', 'w').write(t)
 print('scenes', len(SCENES), 'sfx', k, 'vo', VO_ON)

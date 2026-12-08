@@ -4,3 +4,5 @@ videos/*/.hyperframes/
 videos/*/assets/music/
 videos/*/assets/panels/
 videos/*/assets/mix.wav
+videos/*/assets/vo/
+videos/*/tools/vo_raw/
