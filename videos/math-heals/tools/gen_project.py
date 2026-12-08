@@ -100,7 +100,7 @@ def text_el(sid, n, k, start, dur, text, style):
         css = 'left:120px;top:110px;width:1150px;'; inner_cls = 'tx card'
         if style == 'credits':
             inner_cls = 'tx card light'
-            text = ('<b>MATH THAT HEALS YOU UP</b><br><small>Voices: Matt (Narrator), Louise (Nurse Kai), Seb (Beat), Uno (Calc), Vosh (Lolo Tino)<br>'
+            text = ('<b>MATH THAT HEALS YOU UP</b><br><small>Voice over: Matt Castro, Unochevy Songalia, Louise Casupanan, Sebastian Raganit, Vosh Tolentino<br>'
                     'Script: Ryan Castro &nbsp;·&nbsp; Illustrations: Canva AI image generation<br><br>'
                     'Music (Cardboard music library): &ldquo;Play&rdquo; by Qube; &ldquo;Main Road&rdquo; and &ldquo;Lift Me Up&rdquo; by Mark July; '
                     '&ldquo;Bust A Move&rdquo; by Stan Town<br>'
