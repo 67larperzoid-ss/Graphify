@@ -14,7 +14,7 @@
   (matt, louise, seb, uno, vosh). Recordings are not committed.
 - `vo_cuts.py` lists where every scripted line sits in each recording.
 - `python3 tools/vo_build.py tools .` cleans each line (high-pass, light denoise, level match),
-  shortens long pauses inside a line to 0.3 s, applies one uniform speed-up (about 1.1x, pitch kept)
-  and re-times every panel to fit its voice plus breathing room so the film stays 6:30
+  shortens long pauses inside a line to 0.3 s, keeps every voice at its natural pace (no speed-up)
+  and re-times every panel to fit its voice plus breathing room so the film runs as long as the voices need (about 7:05, the group chose this over speeding voices up)
   (script editor's notes 2 and 4). It writes `assets/vo/`, `retime.json` and `vo_times.json`.
 - `gen_project.py` then moves panels, on-screen text, captions, music and SFX to the new times.

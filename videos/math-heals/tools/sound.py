@@ -8,13 +8,13 @@ SR = 48000
 # (file, start, end, media_start, fade_in, fade_out, [(t, gain), ...] gain keyframes, absolute time)
 MUSIC = [
     ('play.mp3', 20, 57, 0, 0.5, 2.0, [(20, 1.0), (22.5, 1.0), (23.5, 0.75)]),                         # main theme P4-7
-    ('main-road-mark-july.mp3', 56, 151, 0, 1.0, 2.5,                                                  # lullaby P8-19
-        [(56, 0.9), (99, 0.9), (100.5, 0.45), (111, 0.45), (112.5, 0.9), (137.5, 0.9), (138.5, 0.55), (146.5, 0.55), (147.5, 0.9)]),
-    ('lift-me-up-mark-july.mp3', 154, 253, 0, 1.0, 1.5,                                                # plucked strings P20-31
-        [(154, 0.9), (217.5, 0.9), (218.5, 0.6), (233.5, 0.6), (234.2, 0.06), (243.6, 0.06), (244.4, 0.9)]),
-    ('bust-a-move.mp3', 253, 349.5, 0, 1.0, 2.5, [(253, 0.85)]),                                       # marimba P32-43
-    ('play.mp3', 351, 389.6, 40.4, 1.0, 0.5,                                                           # theme returns P44-50
-        [(351, 0.9), (367, 0.9), (368, 1.2), (371, 1.2), (372, 0.4), (376.5, 0.4), (377.5, 0.8), (387, 1.0)]),
+    ('main-road-mark-july.mp3', 56, 153.2, 0, 1.0, 2.0,                                                  # lullaby P8-19
+        [(56, 0.9), (99, 0.9), (100.5, 0.45), (111, 0.45), (112.5, 0.9), (137.5, 0.9), (138.5, 0.55), (146.5, 0.55), (147.5, 0.9), (151.5, 0.7)]),
+    ('lift-me-up-mark-july.mp3', 152.6, 253.4, 0, 1.0, 1.5,                                                # plucked strings P20-31
+        [(152.6, 0.9), (217.5, 0.9), (218.5, 0.6), (233.5, 0.6), (234.2, 0.06), (243.6, 0.06), (244.4, 0.9)]),
+    ('bust-a-move.mp3', 253, 351.4, 0, 1.0, 2.0, [(253, 0.85)]),                                       # marimba P32-43
+    ('play.mp3', 350.4, 389.6, 39.8, 1.0, 0.5,                                                           # theme returns P44-50
+        [(350.4, 0.9), (367, 0.9), (368, 1.2), (371, 1.2), (372, 0.4), (376.5, 0.4), (377.5, 0.8), (387, 1.0)]),
 ]
 
 def cues():
@@ -147,8 +147,10 @@ def build(proj, total, music_vol, vo_dir=None, warp=None):
         st, en, keys = W(st), W(en), [(W(t), g) for t, g in keys]
         x = _load(f'{proj}/assets/music/{f}', ms, en - st)
         need = int((en - st) * SR)
+        if len(x) < need:  # loop before the track's own fade-out ending
+            x = x[:max(SR * 10, len(x) - 6 * SR)]
         while len(x) < need:  # track shorter than its re-timed span: loop it with a 1 s crossfade
-            y = _load(f'{proj}/assets/music/{f}', ms + 8.0); xf = SR
+            y = _load(f'{proj}/assets/music/{f}', ms + 8.0); y = y[:max(SR * 10, len(y) - 6 * SR)]; xf = SR
             y[:xf] *= np.linspace(0, 1, xf)[:, None]; x[-xf:] *= np.linspace(1, 0, xf)[:, None]
             x = np.concatenate([x[:-xf], x[-xf:] + y[:xf], y[xf:]])
         x = x[:need]

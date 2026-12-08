@@ -14,7 +14,7 @@ TOTAL = 390
 RT = json.load(open(f'{K}/retime.json')) if os.path.exists(f'{K}/retime.json') else None
 VOT = json.load(open(f'{K}/vo_times.json')) if RT else []
 if RT:
-    RT['new'][-1] = TOTAL
+    TOTAL = round(RT['new'][-1], 2); RT['new'][-1] = TOTAL
     for n, p in panels.items():
         od = p['e'] - p['s']; p['s'], p['e'] = RT['new'][n - 1], RT['new'][n]; nd = p['e'] - p['s']
         r = nd / od; CP.RATIO[n] = r

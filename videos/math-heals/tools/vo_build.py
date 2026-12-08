@@ -46,7 +46,7 @@ def tempo(x,f):
 pan={p[0]:(ts(p[1]),ts(p[2])) for p in P}
 clips=[(pn,i,n,clip(n,s,e)) for pn,i,n,s,e in CUTS]
 # Re-time: each panel is cut to fit its voice plus breathing room (script editor's note 2),
-# with one uniform gentle speed-up so the film lands on 6:30 (note 4: total 6:25 to 6:35).
+# Voices play at their natural pace (no speed-up); the film runs as long as they need (~7:15).
 LEAD,GAP,TAIL,MINP,TARGET=0.3,0.3,0.55,4.0,390.0
 by={}
 for c in clips: by.setdefault(c[0],[]).append(c)
@@ -64,7 +64,9 @@ for _ in range(40):
     m=(lo+hi)/2
     if sum(plan(m).values())>TARGET: lo=m
     else: hi=m
-F=round(hi,3); D=plan(F)
+F=round(hi,3)
+if os.environ.get('NATURAL','1')=='1': F=1.0   # group's choice: voices at natural pace, film runs longer
+D=plan(F)
 print('uniform voice tempo',F,'total',round(sum(D.values()),2))
 old=[];new=[];t=0.0
 for p in P:

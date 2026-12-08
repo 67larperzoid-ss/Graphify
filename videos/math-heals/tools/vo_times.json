@@ -4,412 +4,412 @@
 "line": 0,
 "spk": "matt",
 "start": 0.6,
-"dur": 4.535
+"dur": 5.0
 },
 {
 "panel": 2,
 "line": 0,
 "spk": "vosh",
-"start": 5.675,
-"dur": 3.029
+"start": 6.15,
+"dur": 3.34
 },
 {
 "panel": 3,
 "line": 0,
 "spk": "matt",
-"start": 9.675,
-"dur": 4.173
+"start": 10.34,
+"dur": 4.61
 },
 {
 "panel": 4,
 "line": 0,
 "spk": "matt",
-"start": 14.697,
-"dur": 7.224
+"start": 15.8,
+"dur": 7.97
 },
 {
 "panel": 5,
 "line": 0,
 "spk": "seb",
-"start": 22.76,
-"dur": 3.198
+"start": 24.62,
+"dur": 3.54
 },
 {
 "panel": 5,
 "line": 1,
 "spk": "uno",
-"start": 26.258,
-"dur": 3.209
+"start": 28.46,
+"dur": 3.55
 },
 {
 "panel": 6,
 "line": 0,
 "spk": "matt",
-"start": 30.326,
-"dur": 7.632
+"start": 32.86,
+"dur": 8.43
 },
 {
 "panel": 7,
 "line": 0,
 "spk": "uno",
-"start": 38.805,
-"dur": 2.335
+"start": 42.14,
+"dur": 2.57
 },
 {
 "panel": 8,
 "line": 0,
 "spk": "louise",
-"start": 42.805,
-"dur": 3.77
+"start": 46.14,
+"dur": 4.16
 },
 {
 "panel": 9,
 "line": 0,
 "spk": "matt",
-"start": 47.419,
-"dur": 9.888
+"start": 51.15,
+"dur": 10.92
 },
 {
 "panel": 10,
 "line": 0,
 "spk": "seb",
-"start": 58.152,
-"dur": 1.992
+"start": 62.92,
+"dur": 2.21
 },
 {
 "panel": 10,
 "line": 1,
 "spk": "uno",
-"start": 60.444,
-"dur": 2.356
+"start": 65.43,
+"dur": 2.59
 },
 {
 "panel": 11,
 "line": 0,
 "spk": "matt",
-"start": 63.646,
-"dur": 7.239
+"start": 68.87,
+"dur": 7.99
 },
 {
 "panel": 12,
 "line": 0,
 "spk": "uno",
-"start": 71.727,
-"dur": 5.189
+"start": 77.71,
+"dur": 5.73
 },
 {
 "panel": 13,
 "line": 0,
 "spk": "vosh",
-"start": 77.762,
-"dur": 3.287
+"start": 84.29,
+"dur": 3.63
 },
 {
 "panel": 13,
 "line": 1,
 "spk": "uno",
-"start": 81.349,
-"dur": 0.332
+"start": 88.22,
+"dur": 0.35
 },
 {
 "panel": 14,
 "line": 0,
 "spk": "matt",
-"start": 82.514,
-"dur": 15.435
+"start": 89.42,
+"dur": 17.04
 },
 {
 "panel": 15,
 "line": 0,
 "spk": "matt",
-"start": 98.785,
-"dur": 13.576
+"start": 107.31,
+"dur": 14.99
 },
 {
 "panel": 16,
 "line": 0,
 "spk": "uno",
-"start": 113.2,
-"dur": 8.287
+"start": 123.15,
+"dur": 9.15
 },
 {
 "panel": 17,
 "line": 0,
 "spk": "matt",
-"start": 122.331,
-"dur": 7.737
+"start": 133.15,
+"dur": 8.55
 },
 {
 "panel": 18,
 "line": 0,
 "spk": "seb",
-"start": 130.918,
-"dur": 3.238
+"start": 142.55,
+"dur": 3.57
 },
 {
 "panel": 18,
 "line": 1,
 "spk": "uno",
-"start": 134.456,
-"dur": 4.298
+"start": 146.42,
+"dur": 4.74
 },
 {
 "panel": 19,
 "line": 0,
 "spk": "matt",
-"start": 139.589,
-"dur": 4.969
+"start": 152.01,
+"dur": 5.49
 },
 {
 "panel": 20,
 "line": 0,
 "spk": "matt",
-"start": 145.407,
-"dur": 7.068
+"start": 158.35,
+"dur": 7.81
 },
 {
 "panel": 21,
 "line": 0,
 "spk": "seb",
-"start": 153.325,
-"dur": 5.029
+"start": 167.01,
+"dur": 5.55
 },
 {
 "panel": 22,
 "line": 0,
 "spk": "matt",
-"start": 159.197,
-"dur": 7.76
+"start": 173.41,
+"dur": 8.57
 },
 {
 "panel": 23,
 "line": 0,
 "spk": "uno",
-"start": 167.803,
-"dur": 8.084
+"start": 182.83,
+"dur": 8.92
 },
 {
 "panel": 24,
 "line": 0,
 "spk": "matt",
-"start": 176.725,
-"dur": 11.944
+"start": 192.6,
+"dur": 13.19
 },
 {
 "panel": 25,
 "line": 0,
 "spk": "uno",
-"start": 189.512,
-"dur": 7.383
+"start": 206.64,
+"dur": 8.16
 },
 {
 "panel": 26,
 "line": 0,
 "spk": "matt",
-"start": 197.747,
-"dur": 8.437
+"start": 215.65,
+"dur": 9.31
 },
 {
 "panel": 27,
 "line": 0,
 "spk": "louise",
-"start": 207.022,
-"dur": 5.96
+"start": 225.81,
+"dur": 6.59
 },
 {
 "panel": 27,
 "line": 1,
 "spk": "seb",
-"start": 213.282,
-"dur": 0.873
+"start": 232.7,
+"dur": 0.97
 },
 {
 "panel": 28,
 "line": 0,
 "spk": "matt",
-"start": 215.014,
-"dur": 9.113
+"start": 234.52,
+"dur": 10.06
 },
 {
 "panel": 29,
 "line": 0,
 "spk": "louise",
-"start": 224.968,
-"dur": 4.081
+"start": 245.43,
+"dur": 4.49
 },
 {
 "panel": 29,
 "line": 1,
 "spk": "vosh",
-"start": 229.349,
-"dur": 1.808
+"start": 250.22,
+"dur": 1.98
 },
 {
 "panel": 30,
 "line": 0,
 "spk": "matt",
-"start": 231.973,
-"dur": 7.601
+"start": 253.05,
+"dur": 8.39
 },
 {
 "panel": 31,
 "line": 0,
 "spk": "uno",
-"start": 240.416,
-"dur": 7.374
+"start": 262.29,
+"dur": 8.14
 },
 {
 "panel": 32,
 "line": 0,
 "spk": "matt",
-"start": 248.632,
-"dur": 6.803
+"start": 271.28,
+"dur": 7.51
 },
 {
 "panel": 33,
 "line": 0,
 "spk": "louise",
-"start": 256.279,
-"dur": 5.894
+"start": 279.64,
+"dur": 6.51
 },
 {
 "panel": 34,
 "line": 0,
 "spk": "louise",
-"start": 263.02,
-"dur": 5.117
+"start": 287.0,
+"dur": 5.65
 },
 {
 "panel": 35,
 "line": 0,
 "spk": "uno",
-"start": 268.983,
-"dur": 4.705
+"start": 293.5,
+"dur": 5.19
 },
 {
 "panel": 35,
 "line": 1,
 "spk": "vosh",
-"start": 273.988,
-"dur": 2.245
+"start": 298.99,
+"dur": 2.47
 },
 {
 "panel": 36,
 "line": 0,
 "spk": "matt",
-"start": 277.065,
-"dur": 8.474
+"start": 302.31,
+"dur": 9.36
 },
 {
 "panel": 37,
 "line": 0,
 "spk": "uno",
-"start": 286.386,
-"dur": 4.256
+"start": 312.52,
+"dur": 4.7
 },
 {
 "panel": 38,
 "line": 0,
 "spk": "matt",
-"start": 291.489,
-"dur": 13.148
+"start": 318.07,
+"dur": 14.52
 },
 {
 "panel": 39,
 "line": 0,
 "spk": "uno",
-"start": 305.479,
-"dur": 9.14
+"start": 333.44,
+"dur": 10.1
 },
 {
 "panel": 40,
 "line": 0,
 "spk": "matt",
-"start": 315.47,
-"dur": 8.654
+"start": 344.39,
+"dur": 9.55
 },
 {
 "panel": 41,
 "line": 0,
 "spk": "uno",
-"start": 324.962,
-"dur": 9.008
+"start": 354.79,
+"dur": 9.95
 },
 {
 "panel": 42,
 "line": 0,
 "spk": "matt",
-"start": 334.817,
-"dur": 9.181
+"start": 365.59,
+"dur": 10.13
 },
 {
 "panel": 43,
 "line": 0,
 "spk": "vosh",
-"start": 344.834,
-"dur": 2.123
+"start": 376.57,
+"dur": 2.33
 },
 {
 "panel": 43,
 "line": 1,
 "spk": "louise",
-"start": 347.257,
-"dur": 2.47
+"start": 379.2,
+"dur": 2.73
 },
 {
 "panel": 44,
 "line": 0,
 "spk": "matt",
-"start": 350.563,
-"dur": 2.829
+"start": 382.78,
+"dur": 3.12
 },
 {
 "panel": 44,
 "line": 1,
 "spk": "seb",
-"start": 353.691,
-"dur": 1.849
+"start": 386.2,
+"dur": 2.04
 },
 {
 "panel": 45,
 "line": 0,
 "spk": "uno",
-"start": 356.383,
-"dur": 3.126
+"start": 389.09,
+"dur": 3.45
 },
 {
 "panel": 45,
 "line": 1,
 "spk": "vosh",
-"start": 359.809,
-"dur": 2.833
+"start": 392.84,
+"dur": 3.12
 },
 {
 "panel": 46,
 "line": 0,
 "spk": "louise",
-"start": 363.479,
-"dur": 4.023
+"start": 396.81,
+"dur": 4.45
 },
 {
 "panel": 46,
 "line": 1,
 "spk": "matt",
-"start": 367.802,
-"dur": 3.659
+"start": 401.56,
+"dur": 4.04
 },
 {
 "panel": 47,
 "line": 0,
 "spk": "uno",
-"start": 372.312,
-"dur": 4.119
+"start": 406.45,
+"dur": 4.55
 },
 {
 "panel": 50,
 "line": 0,
 "spk": "seb",
-"start": 387.28,
-"dur": 0.732
+"start": 421.85,
+"dur": 0.81
 }
 ]
